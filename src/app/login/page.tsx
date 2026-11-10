@@ -10,12 +10,19 @@ export default function LoginPage() {
   const router = useRouter();
 
   useEffect(() => {
+    // Password-reset emails link back here. Supabase puts `type=recovery` in the
+    // URL hash (implicit flow) or query, so check both, and also listen for the
+    // PASSWORD_RECOVERY event, then send the user to the reset form.
+    const hashParams = new URLSearchParams(window.location.hash.slice(1));
     const urlParams = new URLSearchParams(window.location.search);
-    const type = urlParams.get("type");
+    const isRecovery =
+      hashParams.get("type") === "recovery" || urlParams.get("type") === "recovery";
 
     const { data: listener } = supabase.auth.onAuthStateChange(
       (event, session) => {
-        if (event === "SIGNED_IN" && type !== "recovery") {
+        if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && isRecovery)) {
+          router.replace("/reset-password");
+        } else if (event === "SIGNED_IN") {
           router.push("/dashboard");
         }
       }

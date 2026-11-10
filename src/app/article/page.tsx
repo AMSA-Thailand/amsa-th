@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -114,7 +114,7 @@ export default function Article() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {articles.map((item) => (
-              <>
+              <Fragment key={item.id}>
                 <div className=" gap-12">
                   {/* {contents.map((content, idx) => ( */}
                   <motion.article
@@ -216,7 +216,7 @@ export default function Article() {
                     </div>
                   </div>
                 </Card> */}
-              </>
+              </Fragment>
             ))}
           </div>
         )}

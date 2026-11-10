@@ -14,7 +14,7 @@ export default async function ArticleDetail({ params }: PageProps) {
     .from("contents")
     .select("*")
     .eq("id", id)
-    .single();
+    .maybeSingle();
 
   if (error)
     return <div className="p-10 text-red-600">Error: {error.message}</div>;

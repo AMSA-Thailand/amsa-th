@@ -182,13 +182,19 @@ import cn from "classnames";
 import { useLanguage } from "./LanguageContext";
 import Image from "next/image";
 
+/** Routes whose top section is light, so the navbar starts solid. */
+const SOLID_NAV_PATHS = ["/resources"];
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
   const pathname = usePathname();
+  // Pages with no dark hero behind the navbar need the solid style from the top,
+  // otherwise the white links are invisible on the white page.
+  const scrolled = hasScrolled || SOLID_NAV_PATHS.includes(pathname);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => setHasScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -258,7 +264,7 @@ export default function Navbar() {
                 onClick={() => setLang("en")}
                 disabled={lang === "en"}
                 className={`font-sans px-3 py-1 rounded ${
-                  lang === "en" ? "bg-white text-[#720606]" : "bg-transparent"
+                  lang === "en" ? "bg-white text-[#720606]" : "bg-transparent text-white"
                 }`}
               >
                 English
@@ -267,7 +273,7 @@ export default function Navbar() {
                 onClick={() => setLang("th")}
                 disabled={lang === "th"}
                 className={`px-3 py-1 rounded ${
-                  lang === "th" ? "bg-white text-[#720606]" : "bg-transparent"
+                  lang === "th" ? "bg-white text-[#720606]" : "bg-transparent text-white"
                 }`}
               >
                 ไทย

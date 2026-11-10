@@ -2,7 +2,6 @@
 
 import Navbar from "../components/Navbar";
 import NewEvent from "../components/NewEvent";
-import Event from "../components/Event";
 import { motion } from "motion/react";
 import { useLanguage } from "../components/LanguageContext";
 
@@ -76,7 +75,6 @@ export default function Home() {
           </p>
         </div> */}
         <NewEvent />
-        <Event />
       </div>
       {/* <div className="flex justify-center w-full py-10"> 
         <blockquote 
