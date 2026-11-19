@@ -126,12 +126,16 @@ export default function Article() {
                     className="bg-white rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all flex flex-col h-full"
                   >
                     <div className="relative h-auto overflow-hidden">
-                      <img
-                        src={item.img_head}
-                        alt={item.head}
-                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
-                        referrerPolicy="no-referrer"
-                      />
+                      {item.img_head ? (
+                        <img
+                          src={item.img_head}
+                          alt={item.head}
+                          className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                          referrerPolicy="no-referrer"
+                        />
+                      ) : (
+                        <div className="w-full aspect-[4/3] bg-amsa-light" />
+                      )}
                       {/* <div className="absolute top-6 left-6">
                           <span className="bg-white/90 backdrop-blur-md text-amsa-blue text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
                             Publication
@@ -164,18 +168,20 @@ export default function Article() {
                           </span>
                         </div> */}
                         {/* <button className="text-amsa-blue font-bold text-sm flex items-center gap-2 group/btn"> */}
-                        <a
-                          className="text-amsa-blue font-bold text-sm flex items-center gap-2 group/btn"
-                          href={item.word}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Read More{" "}
-                          <ArrowRight
-                            size={16}
-                            className="group-hover/btn:translate-x-1 transition-transform"
-                          />
-                        </a>
+                        {item.word && (
+                          <a
+                            className="text-amsa-blue font-bold text-sm flex items-center gap-2 group/btn"
+                            href={item.word}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {t.readMore}{" "}
+                            <ArrowRight
+                              size={16}
+                              className="group-hover/btn:translate-x-1 transition-transform"
+                            />
+                          </a>
+                        )}
                         {/* </button> */}
                       </div>
                     </div>

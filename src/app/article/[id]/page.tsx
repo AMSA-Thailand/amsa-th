@@ -33,8 +33,24 @@ export default async function ArticleDetail({ params }: PageProps) {
             className="w-full mb-4 object-cover rounded"
           />
         )}
-        <h4 className="font-semibold mb-2 text-gray-600">By {data.author}</h4>
-        <p className="text-gray-700 whitespace-pre-line">{data.word}</p>
+        {/* Same column meanings as /article and the dashboard:
+            detail = subheading, author = body text, word = "Read More" link. */}
+        {data.detail && (
+          <h4 className="font-semibold mb-2 text-gray-600">{data.detail}</h4>
+        )}
+        {data.author && (
+          <p className="text-gray-700 whitespace-pre-line mb-6">{data.author}</p>
+        )}
+        {data.word && (
+          <a
+            href={data.word}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-amsa-blue hover:underline"
+          >
+            Read More →
+          </a>
+        )}
       </div>
       <Footer />
     </>

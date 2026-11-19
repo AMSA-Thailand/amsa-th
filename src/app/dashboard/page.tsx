@@ -185,7 +185,9 @@ export default function Dashboard() {
   /* ---------- EVENT HANDLERS ---------- */
 
   const handleSaveEvent = async (form: Omit<Event, "id" | "created_at">) => {
-    if (!form.name_en.trim() || !form.year.trim()) { alert("Required fields missing"); return; }
+    // Trim the year: the public site matches it exactly, so a stray space would hide the event.
+    form = { ...form, year: form.year.trim() };
+    if (!form.name_en.trim() || !form.year) { alert("Required fields missing"); return; }
     const row = await saveRow<Event>("events", editingEvent?.id, form);
     if (!row) return;
     setEvents(prev => upsertLocal(prev, row, true));

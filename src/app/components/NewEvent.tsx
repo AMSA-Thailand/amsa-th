@@ -143,6 +143,7 @@ export default function Event() {
                 link={item.link}
                 text={text}
                 image={item.image}
+                year={item.year}
               />
             );
           })}

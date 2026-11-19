@@ -185,6 +185,13 @@ import Image from "next/image";
 /** Routes whose top section is light, so the navbar starts solid. */
 const SOLID_NAV_PATHS = ["/resources"];
 
+/**
+ * Link for the "Research" button in the navbar.
+ * 👉 PASTE THE RESEARCH WEBSITE LINK BETWEEN THE QUOTES BELOW, e.g. "https://example.com"
+ * While it is empty, the button shows but does nothing when clicked.
+ */
+const RESEARCH_URL = "";
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
@@ -259,6 +266,17 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
+            <a
+              href={RESEARCH_URL || "#"}
+              target={RESEARCH_URL ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                if (!RESEARCH_URL) e.preventDefault();
+              }}
+              className="px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-[#720606] hover:bg-slate-100 transition-colors"
+            >
+              Research
+            </a>
             <div className="flex items-center mr-auto pl-2">
               <button
                 onClick={() => setLang("en")}
@@ -332,6 +350,18 @@ export default function Navbar() {
                   {link.name}
                 </Link>
               ))}
+              <a
+                href={RESEARCH_URL || "#"}
+                target={RESEARCH_URL ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  if (!RESEARCH_URL) e.preventDefault();
+                  setIsOpen(false);
+                }}
+                className="block px-3 py-4 text-base font-semibold rounded-md text-amsa-blue hover:bg-slate-50"
+              >
+                Research
+              </a>
               {/* ปุ่มเปลี่ยนภาษา ชิดขวา */}
               <div className="flex items-center mr-auto pl-2">
                 <button

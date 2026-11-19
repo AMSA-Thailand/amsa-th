@@ -6,19 +6,23 @@ import Image from "next/image";
 // import facebook from "/public/svg/fb.svg";
 // import instagram from "/public/svg/ig.svg";
 import { useLanguage } from "./LanguageContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from "@/src/lib/supabase";
 
 
 export default function Footer() {
   const [partners, setPartners] = useState<any[]>([]);
-  supabase
-    .from("partners") // ชื่อ table ในฐานข้อมูล
-    .select("*")
-    .order("id", { ascending: true })
-    .then(({ data }) => {
-      if (data) setPartners(data); // เก็บใส่ state partners
-    });
+  // Fetch once on mount. Querying in the render body caused an endless
+  // fetch → setState → re-render → fetch loop.
+  useEffect(() => {
+    supabase
+      .from("partners") // ชื่อ table ในฐานข้อมูล
+      .select("*")
+      .order("id", { ascending: true })
+      .then(({ data }) => {
+        if (data) setPartners(data); // เก็บใส่ state partners
+      });
+  }, []);
 
   const translations = {
     en: {

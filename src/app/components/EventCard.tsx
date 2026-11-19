@@ -12,6 +12,7 @@ interface EventCardProps {
   link: string;
   text: string;
   image: string;
+  year?: string;
 }
 
 export default function EventCard({
@@ -20,6 +21,7 @@ export default function EventCard({
   link,
   text,
   image,
+  year,
 }: EventCardProps) {
   return (
     <>
@@ -33,12 +35,16 @@ export default function EventCard({
                 className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all"
               >
                 <div className="relative h-auto overflow-hidden">
-                  <img 
-                    src={image} 
-                    alt={name} 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    referrerPolicy="no-referrer"
-                  />
+                  {image ? (
+                    <img
+                      src={image}
+                      alt={name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <div className="w-full aspect-[4/3] bg-amsa-light" />
+                  )}
                   {status?.trim() && (
                     <div className="absolute bottom-4 left-4">
                       <span className="bg-white/90 backdrop-blur-sm text-amsa-blue text-xs font-bold px-3 py-1 rounded-full">{status}</span>
@@ -46,15 +52,17 @@ export default function EventCard({
                   )}
                 </div>
                 <div className="p-6">
-                  <div className="text-sm text-slate-400 mb-2">2025-2026</div>
+                  {year && <div className="text-sm text-slate-400 mb-2">{year}</div>}
                   <h3 className="text-xl font-bold mb-3 group-hover:text-amsa-blue transition-colors">{name}</h3>
                   <p className="text-slate-500 text-sm mb-6 line-clamp-2">{text}</p>
-                  <Link 
-                    href={`${link}`} 
-                    className="inline-flex items-center gap-2 text-amsa-blue font-bold text-sm"
-                  >
-                    Learn More <ArrowRight size={16} />
-                  </Link>
+                  {link && (
+                    <Link
+                      href={link}
+                      className="inline-flex items-center gap-2 text-amsa-blue font-bold text-sm"
+                    >
+                      Learn More <ArrowRight size={16} />
+                    </Link>
+                  )}
                 </div>
               </motion.div>
             {/* ))} */}
