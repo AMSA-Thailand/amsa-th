@@ -8,6 +8,7 @@ import {
   LayoutDashboard, LogOut, ChevronRight, Users, Handshake,
 } from "lucide-react";
 import { supabase } from "@/src/lib/supabase";
+import { PUBLIC_EVENT_YEARS, DEFAULT_EVENT_YEAR } from "@/src/app/constants/eventYears";
 import LogoutButton from "./LogoutButton";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
@@ -59,8 +60,9 @@ type Partner = {
 
 type ActiveTab = "events" | "articles" | "teams" | "partners";
 
-/** The public site (NewEvent.tsx / Event.tsx) only fetches events with this exact year. */
-const PUBLIC_EVENT_YEAR = "2025 - 2026";
+/** The public site (NewEvent.tsx / Event.tsx) only fetches events whose year is in this list. */
+const isPublicYear = (year: string) => PUBLIC_EVENT_YEARS.includes(year.trim());
+const PUBLIC_YEARS_LABEL = PUBLIC_EVENT_YEARS.join(", ");
 /** Matches NEW_BADGE_COUNT in NewEvent.tsx: the latest N public events get a "New" badge. */
 const NEW_BADGE_COUNT = 6;
 
@@ -328,7 +330,7 @@ export default function Dashboard() {
             {activeTab === "events" && (() => {
               // Same rule as the public site: newest N events with the public year
               const newIds = new Set(
-                events.filter(e => e.year === PUBLIC_EVENT_YEAR).slice(0, NEW_BADGE_COUNT).map(e => e.id),
+                events.filter(e => isPublicYear(e.year)).slice(0, NEW_BADGE_COUNT).map(e => e.id),
               );
               return (
               <div className="grid grid-cols-1 gap-6">
@@ -340,7 +342,7 @@ export default function Dashboard() {
                     badge={newIds.has(event.id) ? "New" : null}
                     badgeColor="green"
                     meta={
-                      event.year !== PUBLIC_EVENT_YEAR ? `${event.year} · ไม่แสดงบนเว็บ (ปีไม่ตรง ${PUBLIC_EVENT_YEAR})`
+                      !isPublicYear(event.year) ? `${event.year} · ไม่แสดงบนเว็บ (ปีไม่อยู่ใน ${PUBLIC_YEARS_LABEL})`
                       : event.year
                     }
                     title={event.name_en}
@@ -679,7 +681,7 @@ function EventForm({
     text_th: initial.text_th ?? "",
     text_en: initial.text_en ?? "",
     image: initial.image ?? "",
-    year: initial.year ?? (initial.id ? "" : PUBLIC_EVENT_YEAR),
+    year: initial.year ?? (initial.id ? "" : DEFAULT_EVENT_YEAR),
   });
   const set = (k: keyof typeof form, v: string) => setForm(f => ({ ...f, [k]: v }));
   const submit = useSubmit(form, onSave);
@@ -691,9 +693,12 @@ function EventForm({
       </p>
       <div className="grid grid-cols-2 gap-6">
         <Field label="Year">
-          <input type="text" value={form.year} onChange={e => set("year", e.target.value)} className={inputCls} placeholder={PUBLIC_EVENT_YEAR} required />
-          {form.year.trim() !== PUBLIC_EVENT_YEAR && (
-            <p className="text-xs text-amber-600 mt-1">หน้าเว็บแสดงเฉพาะ event ที่ Year เป็น “{PUBLIC_EVENT_YEAR}” เท่านั้น</p>
+          <input type="text" value={form.year} onChange={e => set("year", e.target.value)} className={inputCls} placeholder={DEFAULT_EVENT_YEAR} list="public-event-years" required />
+          <datalist id="public-event-years">
+            {PUBLIC_EVENT_YEARS.map(y => <option key={y} value={y} />)}
+          </datalist>
+          {!isPublicYear(form.year) && (
+            <p className="text-xs text-amber-600 mt-1">หน้าเว็บแสดงเฉพาะ event ที่ Year เป็น “{PUBLIC_YEARS_LABEL}” เท่านั้น</p>
           )}
         </Field>
       </div>

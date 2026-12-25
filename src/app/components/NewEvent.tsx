@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import EventCard from "./EventCard";
 import { useLanguage } from "./LanguageContext";
+import { PUBLIC_EVENT_YEARS } from "@/src/app/constants/eventYears";
 import { supabase } from "@/src/lib/supabase";
 import Link from "next/dist/client/link";
 import { ArrowRight } from "lucide-react";
@@ -61,7 +62,7 @@ export default function Event() {
         const { data, error } = await supabase
           .from("events")
           .select("*")
-          .eq("year", "2025 - 2026")
+          .in("year", PUBLIC_EVENT_YEARS)
           .order("id", { ascending: false }); // เรียงจากใหม่ไปเก่า
 
         // type assertion
