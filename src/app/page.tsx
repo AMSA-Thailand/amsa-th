@@ -10,7 +10,6 @@ import Glide from "./components/Glide";
 import Team from "./components/Team";
 import { useLanguage } from "./components/LanguageContext";
 import NewEvent from "./components/NewEvent";
-import Event from "./components/Event";
 import { motion } from "motion/react";
 import Link from "next/link";
 import {
@@ -216,7 +215,6 @@ export default function Home() {
         </section>
         <section id="resources">
           <NewEvent />
-          <Event />
         </section>
         <section id="teams">
           <Team />
